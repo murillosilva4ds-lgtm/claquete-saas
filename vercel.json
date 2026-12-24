@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.mjs": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/api/auth/register", "destination": "/api?route=/api/auth/register" },
+    { "source": "/api/auth/login", "destination": "/api?route=/api/auth/login" },
+    { "source": "/api/auth/logout", "destination": "/api?route=/api/auth/logout" },
+    { "source": "/api/auth/forgot", "destination": "/api?route=/api/auth/forgot" },
+    { "source": "/api/auth/reset", "destination": "/api?route=/api/auth/reset" },
+    { "source": "/api/session", "destination": "/api?route=/api/session" },
+    { "source": "/api/me", "destination": "/api?route=/api/me" },
+    { "source": "/api/subscription/checkout", "destination": "/api?route=/api/subscription/checkout" },
+    { "source": "/api/vexapay/webhook", "destination": "/api?route=/api/vexapay/webhook" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}
