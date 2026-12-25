@@ -314,6 +314,167 @@ label{color:var(--mut)}
  .auth-card{padding:25px 20px}
  .auth-card h2{font-size:34px}
 }
+/* Liquid-glass surfaces stay focused on interactive panels to keep the page light. */
+:root{
+ --glass:rgba(24,27,34,.62);
+ --glass-strong:rgba(19,22,29,.82);
+ --glass-border:rgba(255,255,255,.12);
+ --glass-highlight:rgba(255,255,255,.2);
+}
+body{background-color:#090b10}
+body:before{
+ position:fixed;inset:0;z-index:-1;pointer-events:none;content:"";
+ background:radial-gradient(ellipse at 12% 18%,rgba(169,145,255,.15),transparent 34%),
+  radial-gradient(ellipse at 88% 28%,rgba(81,153,255,.09),transparent 30%),
+  radial-gradient(ellipse at 55% 88%,rgba(216,255,67,.055),transparent 36%);
+}
+button,input,select{border-color:rgba(255,255,255,.12)}
+button:hover{border-color:rgba(216,255,67,.5);box-shadow:0 12px 34px rgba(0,0,0,.3),0 0 22px rgba(216,255,67,.055)}
+section.on{animation:glass-enter .38s cubic-bezier(.2,.75,.25,1)}
+@keyframes glass-enter{from{opacity:0;transform:translateY(12px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+#public-site{
+ position:relative;
+ background:
+  radial-gradient(ellipse at 77% 12%,rgba(169,145,255,.09),transparent 33%),
+  radial-gradient(ellipse at 12% 44%,rgba(216,255,67,.04),transparent 32%),
+  linear-gradient(180deg,#090b10,#08090c 70%);
+}
+#public-site .site-header{
+ top:12px;width:calc(100% - 40px);height:64px;margin:12px auto 0;padding:0 clamp(16px,3vw,34px);
+ border:1px solid var(--glass-border);border-radius:20px;background:rgba(17,19,25,.72);
+ box-shadow:0 18px 55px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.09);
+}
+#public-site .brand{letter-spacing:-1px}
+#public-site .site-nav a{padding:9px 12px;border-radius:999px}
+#public-site .site-nav a:hover{background:rgba(255,255,255,.06)}
+#public-site .login-link{border:1px solid transparent}
+#public-site .button-light{border-color:rgba(255,255,255,.86);box-shadow:0 5px 22px rgba(255,255,255,.08)}
+#public-site .landing-hero{min-height:650px}
+#public-site .hero-copy h2{font-size:clamp(54px,6.5vw,90px);letter-spacing:-.07em}
+#public-site .studio-window{
+ border-color:rgba(255,255,255,.19);
+ background:linear-gradient(145deg,rgba(39,42,52,.76),rgba(13,15,20,.84));
+ box-shadow:0 38px 100px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14),0 0 72px rgba(169,145,255,.1);
+ backdrop-filter:blur(24px);
+}
+#public-site .studio-window:before,.feature-card:before,.plan-card:before,.account-panel:before,.thumb-preview-panel:before,.thumb-controls:before{
+ position:absolute;inset:0;pointer-events:none;border-radius:inherit;content:"";
+ background:linear-gradient(145deg,rgba(255,255,255,.09),transparent 23%,transparent 72%,rgba(255,255,255,.025));
+}
+#public-site .studio-window:before{z-index:1}
+#public-site .studio-bar,#public-site .studio-footer{background:rgba(255,255,255,.018)}
+#public-site .float-tag{border-color:rgba(255,255,255,.19);background:rgba(27,29,37,.72);box-shadow:0 18px 45px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.1)}
+#public-site .feature-card,#public-site .plan-card{
+ position:relative;overflow:hidden;border-color:rgba(255,255,255,.13);
+ background:linear-gradient(145deg,rgba(31,34,42,.72),rgba(15,17,22,.68));
+ box-shadow:0 22px 55px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06);
+ backdrop-filter:blur(16px);
+ transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+#public-site .feature-card:hover,#public-site .plan-card:hover{
+ transform:translateY(-4px);border-color:rgba(255,255,255,.24);
+ box-shadow:0 28px 65px rgba(0,0,0,.32),0 0 28px rgba(169,145,255,.07),inset 0 1px 0 rgba(255,255,255,.12);
+}
+#public-site .plan-pro{border-color:rgba(216,255,67,.36);background:radial-gradient(ellipse at 100% 0,rgba(216,255,67,.1),transparent 56%),linear-gradient(145deg,rgba(32,37,29,.82),rgba(16,18,16,.78))}
+#public-site .faq-list details{border-color:rgba(255,255,255,.1)}
+#app-shell{min-height:100vh}
+#app-shell .app-header{
+ position:sticky;top:12px;z-index:8;width:calc(100% - 40px);max-width:1280px;min-height:68px;
+ margin:12px auto 26px;padding:10px 14px;border:1px solid var(--glass-border);border-radius:20px;
+ background:rgba(19,21,28,.72);box-shadow:0 18px 55px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1);
+ backdrop-filter:blur(24px) saturate(140%);
+}
+#app-shell .app-header h1{flex:0 0 auto;margin:0 8px 0 10px;font-size:23px;letter-spacing:-.7px}
+#app-shell .app-header h1:after{margin-left:7px;font-size:8px}
+#app-shell #nav{flex:1;justify-content:center;flex-wrap:nowrap;gap:4px}
+#app-shell #nav button{
+ padding:9px 13px;border:1px solid transparent;border-radius:13px;background:transparent;
+ color:#9da2af;font-size:13px;white-space:nowrap;
+}
+#app-shell #nav button:hover{background:rgba(255,255,255,.055);color:#fff;box-shadow:none}
+#app-shell #nav button[aria-pressed=true]{
+ border-color:rgba(216,255,67,.24);background:linear-gradient(145deg,rgba(216,255,67,.14),rgba(216,255,67,.06));
+ color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 5px 18px rgba(0,0,0,.16);
+}
+#app-shell .app-user{padding-left:14px;border-left:1px solid rgba(255,255,255,.1)}
+#app-shell #appLogout{padding:8px 13px;border-radius:12px;background:rgba(255,255,255,.045)}
+#app-shell main{max-width:1280px;padding:38px 30px 100px}
+#app-shell section h2{max-width:950px;margin:12px 0 30px;font-size:clamp(46px,6vw,76px);letter-spacing:-1px}
+#app-shell section h2:before{margin-bottom:18px;font-size:10px}
+#app-shell .row,#app-shell .line,#rt,#tl,#cal button,#auto .row{
+ border-color:rgba(255,255,255,.115);background:linear-gradient(145deg,rgba(29,32,40,.66),rgba(17,19,25,.68));
+ box-shadow:0 16px 42px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.055);
+ backdrop-filter:blur(14px);
+}
+#app-shell .line{position:relative;overflow:hidden}
+#app-shell .big{font-size:24px}
+#app-shell canvas{border-color:rgba(255,255,255,.16);background:rgba(10,12,16,.76);box-shadow:0 26px 75px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06)}
+#app-shell #cv{min-height:240px}
+#app-shell #tl{border-radius:16px}
+#app-shell #cal button{min-height:72px;border-radius:14px}
+#app-shell #cal button:hover{border-color:rgba(216,255,67,.4)}
+#app-shell #cal button[aria-pressed=true]{background:rgba(216,255,67,.12)}
+#app-shell #thumbs>p{max-width:650px;margin:-14px 0 24px;color:var(--mut)}
+.thumb-workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.72fr);gap:18px;align-items:start}
+.thumb-preview-panel,.thumb-controls{position:relative;overflow:hidden;border:1px solid var(--glass-border);border-radius:22px;background:linear-gradient(145deg,rgba(29,32,40,.74),rgba(16,18,24,.78));box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(20px) saturate(135%)}
+.thumb-preview-panel{padding:16px}
+.thumb-preview-toolbar,.thumb-preview-meta{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;align-items:center;color:#cdd0d8;font-size:12px}
+.thumb-preview-toolbar{padding:2px 2px 14px}
+.thumb-preview-toolbar strong{font-size:13px}
+.thumb-ready{display:inline-flex;align-items:center;gap:8px;color:#c4f36a;font-size:11px}
+.thumb-ready:before{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;content:""}
+#app-shell #tc{position:relative;z-index:1;width:100%;max-height:none;margin:0;aspect-ratio:16/9;border-radius:15px;object-fit:contain}
+.thumb-preview-meta{padding:13px 3px 1px;color:#9297a4;font-size:11px}
+.thumb-controls{display:grid;gap:17px;padding:20px}
+.thumb-control-title{margin:0;color:#f3f4f7;font-size:15px}
+.thumb-field{display:grid;gap:8px;color:#b7bbc6;font-size:12px;font-weight:600}
+.thumb-field input:not([type=file]){width:100%;background:rgba(7,9,13,.52)}
+.thumb-upload{display:grid;gap:8px;padding:13px;border:1px dashed rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.025);color:#c4c7d0;font-size:12px}
+.thumb-upload input{width:100%;padding:7px;border:0;background:transparent;font-size:11px}
+#app-shell #sty{display:flex;gap:7px;flex-wrap:wrap;margin:0}
+#app-shell #sty button{padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.045);font-size:11px}
+#app-shell #sty button[aria-pressed=true]{border-color:rgba(216,255,67,.35);background:rgba(216,255,67,.11);color:var(--accent)}
+.thumb-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.thumb-actions button{min-height:46px;padding:10px 12px;border-radius:13px;font-size:12px}
+#thumb-generate{border-color:var(--accent);background:var(--accent);color:#12150b}
+#dl{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.055)}
+#tip{min-height:40px;margin:0;color:#969ba8;font-size:11px;line-height:1.6}
+.thumb-note{display:flex;gap:10px;padding:12px;border:1px solid rgba(169,145,255,.17);border-radius:13px;background:rgba(169,145,255,.055);color:#aeb2bf;font-size:11px;line-height:1.55}
+.thumb-note span{color:var(--violet)}
+.account-panel{position:relative;overflow:hidden;border-color:rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(30,33,40,.74),rgba(16,18,24,.76));box-shadow:0 18px 52px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(16px)}
+#auth-modal{background:rgba(4,6,10,.72)}
+#auth-modal .auth-card{border-color:rgba(255,255,255,.17);background:linear-gradient(145deg,rgba(36,39,48,.9),rgba(15,17,23,.91));box-shadow:0 35px 110px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.13);backdrop-filter:blur(28px) saturate(140%)}
+#auth-modal .auth-card:before{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,.1),transparent 27%);content:""}
+#auth-modal .auth-card>*{position:relative}
+#auth-modal .auth-card input{border-color:rgba(255,255,255,.14);background:rgba(8,10,14,.56)}
+@media(max-width:850px){
+ #app-shell .app-header{position:sticky;flex-wrap:wrap;gap:10px;padding:10px 12px}
+ #app-shell .app-header h1{margin-left:4px}
+ #app-shell #nav{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto;padding-bottom:2px}
+ #app-shell .app-user{margin-left:auto}
+ .thumb-workspace{grid-template-columns:1fr}
+ .thumb-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .thumb-controls>.thumb-control-title,.thumb-controls>.thumb-note,.thumb-controls>#tip{grid-column:1/-1}
+}
+@media(max-width:560px){
+ #public-site .site-header{top:7px;width:calc(100% - 20px);margin-top:7px;border-radius:16px}
+ #public-site .site-nav{justify-content:flex-start;overflow:auto}
+ #app-shell .app-header{top:7px;width:calc(100% - 20px);margin:7px auto 18px;border-radius:16px}
+ #app-shell .app-header h1{font-size:20px}
+ #app-shell #nav button{padding:8px 10px;font-size:12px}
+ #app-shell main{padding:28px 17px 72px}
+ #app-shell section h2{font-size:clamp(43px,12vw,62px)}
+ #app-shell .app-user{gap:6px}
+ .thumb-preview-panel,.thumb-controls{padding:13px;border-radius:17px}
+ .thumb-controls{grid-template-columns:1fr}
+ .thumb-controls>.thumb-control-title,.thumb-controls>.thumb-note,.thumb-controls>#tip{grid-column:auto}
+ .thumb-actions{grid-template-columns:1fr}
+ .thumb-preview-toolbar,.thumb-preview-meta{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .feature-card,.plan-card{transition:none!important}
+ section.on{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -425,10 +586,23 @@ label{color:var(--mut)}
 
 <section id="thumbs">
 <h2>Capa que para o dedo.</h2>
-<div class="row"><label>Imagem <input type="file" id="if" accept="image/*"></label><input id="tt" value="VOCÊ PRECISA VER ISSO" aria-label="Texto da capa"></div>
-<div class="row" id="sty"></div>
-<canvas id="tc" width="1280" height="720"></canvas>
-<div class="row"><button id="dl">Baixar PNG</button><span class="mut" id="tip">O texto vai para o lado mais limpo da imagem.</span></div>
+<p>Monte uma capa 16:9, refine o destaque e veja o resultado antes de baixar.</p>
+<div class="thumb-workspace">
+ <div class="thumb-preview-panel">
+  <div class="thumb-preview-toolbar"><strong>Prévia da thumbnail</strong><span id="thumb-status" class="thumb-ready" aria-live="polite">Prévia local pronta</span></div>
+  <canvas id="tc" width="1280" height="720" aria-label="Prévia da thumbnail em proporção 16 por 9"></canvas>
+  <div class="thumb-preview-meta"><span>16:9 · 1280 × 720</span><span>Atualização no navegador</span></div>
+ </div>
+ <aside class="thumb-controls" aria-label="Controles da thumbnail">
+  <h3 class="thumb-control-title">Personalize sua capa</h3>
+  <label class="thumb-upload">Imagem de fundo<input type="file" id="if" accept="image/*"></label>
+  <label class="thumb-field">Texto principal<input id="tt" value="VOCÊ PRECISA VER ISSO" aria-label="Texto principal da capa" maxlength="80"></label>
+  <div class="thumb-field"><span>Estilo do texto</span><div id="sty"></div></div>
+  <div class="thumb-actions"><button type="button" id="thumb-generate">Atualizar prévia</button><button type="button" id="dl">Baixar PNG</button></div>
+  <p class="mut" id="tip" aria-live="polite">O texto fica no lado mais limpo da imagem.</p>
+  <div class="thumb-note"><span>✦</span><span>Esta ferramenta compõe a capa localmente com sua imagem e texto; não envia arquivos nem gera imagens por IA.</span></div>
+ </aside>
+</div>
 </section>
 </main>
 </div>
@@ -560,6 +734,7 @@ function lado(){
 $('if').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{img=i;lado();thumb()};i.onerror=()=>$('tip').textContent='Não foi possível abrir a imagem. Use JPG ou PNG.';i.src=URL.createObjectURL(f)};
 $('tt').oninput=thumb;
 chips($('sty'),['Impacto','Tarja','Noir'],sty,n=>{sty=n;thumb()});
+$('thumb-generate').onclick=()=>{thumb();$('thumb-status').textContent='Prévia atualizada · local'};
 $('dl').onclick=()=>tc.toBlob(b=>baixar('thumbnail.png',b,$('tip')),'image/png');
 
 channels();agenda();thumb();document.fonts?.ready.then(thumb);go();frame();
